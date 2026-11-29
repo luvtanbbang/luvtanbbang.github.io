@@ -395,6 +395,11 @@ flex-shrink:0;
   line-height:1.9;
 }
 
+.account-panel .account-section:first-child{
+  border-top:none;
+  margin-top:0;
+  padding-top:0;
+}
 </style>
 </head>
 <body>
@@ -510,8 +515,6 @@ function showPage(key){
   document.getElementById("content").innerHTML = `
     <div class="account-panel">
 
-      
-</div>
       <div class="account-section">
         <h3>01 · 계정 성향</h3>
 
