@@ -626,33 +626,7 @@ function showPage(key){
   document.querySelectorAll(".pill,.side-link").forEach(b=>b.classList.toggle("active",b.dataset.page===key));
   return;
 }
-  if(key === "links"){
-  document.getElementById("content").innerHTML=`
-    <div class="links-panel">
-
-      <a class="link-item" href="https://www.youtube.com/@i1oisoi1_15" target="_blank" rel="noopener noreferrer">
-       <svg class="link-icon" viewBox="0 0 48 48">
-  <rect x="2" y="9" width="44" height="30" rx="9" fill="var(--blue)"/>
-  <path d="M19 16 L33 24 L19 32 Z" fill="white"/>
-</svg>
-<div class="link-text">
-  <b>YOUTUBE</b>
-</div>
-      </a>
-
-      <a class="link-item" href="https://x.com/hamloversociety" target="_blank" rel="noopener noreferrer">
-        <span class="link-icon at-icon">@</span>
-<div class="link-text">
-  <b>X / TWITTER</b>
-  <small>이터널리턴 공계</small>
-</div>
-      </a>
-
-    </div>
-  `;
-  document.querySelectorAll(".pill,.side-link").forEach(b=>b.classList.toggle("active",b.dataset.page===key));
-  return;
-}
+  
  const p=pages[key]; if(!p)return;
 if(key==="likes"){
  document.getElementById("content").innerHTML=`
