@@ -514,10 +514,18 @@ const pages={
  profile:{title:"Profile",sub:"About me",desc:"안녕하세요! P0n3st4의 개인 메인트입니다.\\n이곳에 자기소개와 계정 성향을 자유롭게 적어 주세요.",hero:"WELCOME TO MY PAGE",cards:[["ABOUT","닉네임, 소개, 활동 계정 등을 적어 주세요."],["ACCOUNT","계정 성향과 교류 방식을 적어 주세요."]]},
  likes:{title:"Likes",sub:"My favorite things",desc:"좋아하는 장르, 작품, 캐릭터, 음악 등을 소개하는 공간입니다.",hero:"MY FAVORITES",cards:[["GENRE","좋아하는 장르를 적어 주세요."],["CHARACTER","좋아하는 캐릭터를 적어 주세요."]]},
  gallery:{title:"Gallery",sub:"My works",desc:"직접 그린 그림이나 좋아하는 이미지들을 모아 두는 갤러리입니다. 나중에 이미지 파일을 추가할 수 있어요.",hero:"YOUR ARTWORK HERE",cards:[["ART 01","첫 번째 그림을 넣을 자리"],["ART 02","두 번째 그림을 넣을 자리"]]},
- links:{title:"Links",sub:"Find me elsewhere",desc:"다른 SNS나 자주 사용하는 사이트의 링크를 모아 두세요.",hero:"ELSEWHERE",cards:[["X / TWITTER","https://x.com/"],["OTHER","다른 계정 링크를 추가하세요."]]},
  notice:{title:"Notice",sub:"Please read",desc:"교류 시 주의사항, 지뢰, 안내 사항 등을 적어 두는 공간입니다.",hero:"PLEASE CHECK",cards:[["CAUTION","주의사항을 적어 주세요."],["CONTACT","연락 방법을 적어 주세요."]]}
 };
 function showPage(key){
+  if(key === "links"){
+    document.getElementById("content").innerHTML = "";
+
+    document.querySelectorAll(".pill,.side-link").forEach(b =>
+      b.classList.toggle("active", b.dataset.page === key)
+    );
+
+    return;
+  }
   if(key === "notice"){
   document.getElementById("content").innerHTML = "";
 
