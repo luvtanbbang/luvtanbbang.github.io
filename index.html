@@ -400,6 +400,40 @@ flex-shrink:0;
   margin-top:0;
   padding-top:0;
 }
+.game-list{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  margin-top:24px;
+  font-size:16px;
+}
+
+.game-list small{
+  color:#99677D;
+  font-size:14px;
+  margin-top:-8px;
+  padding-left:20px;
+}
+
+.anime-section{
+  border-top:1px solid var(--line);
+  padding-top:24px;
+  margin-top:30px;
+}
+
+.anime-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px 20px;
+  margin-top:24px;
+  font-size:16px;
+}
+
+@media(max-width:650px){
+  .anime-list{
+    grid-template-columns:1fr;
+  }
+}
 </style>
 </head>
 <body>
@@ -615,12 +649,52 @@ function showPage(key){
   return;
 }
  const p=pages[key]; if(!p)return;
- if(key==="likes"){
- document.getElementById("content").innerHTML=`<div class="genre-panel">
-<section class="genre-section"><h3>MAIN · 오버워치, 이터널리턴, 명일방주: 엔드필드, 에이펙스 레전드</h3><p>기본적으로 PC 게임이 주를 이루는 사람입니다<br>오버워치와 이터널리턴, 에이펙스는 플레이 및 대회 직관 위주, 엔드필드는 소비 위주로 굴리고 있습니다</p></section>
-<section class="genre-section"><h3>SUB · 롤 및 롤체, 명조, 메이플, 엘소드, 발로란트, 스팀 게임 · · ·</h3><p>메인에 적힌 게임 외에도 다양한 게임을 즐기고 있습니다<br>장르 구분 없이 이것저것 플레이하며 시기에 따라 언급량이 유동적인 편 <b>· · ·</b><br>스팀 게임 내에서, 몬스터 헌터 시리즈를 애정합니다</p></section>
-<section class="genre-section"><h3>CONSOLE · 닌텐도 게임</h3><p>포켓몬스터 소드 <b>·</b> 실드 애정합니다 (미친 8기견입니다<b>· · ·</b>)</p></section>
-</div>`;
+if(key==="likes"){
+ document.getElementById("content").innerHTML=`
+ <div class="genre-panel">
+
+ <section class="genre-section">
+   <h3>GAME</h3>
+
+   <div class="game-list">
+     <b>𝅘𝅥𝅮 이터널리턴</b>
+     <small>한동그라미, 레제누프, 낭만검</small>
+
+     <b>𝅘𝅥𝅮 오버워치</b>
+
+     <b>𝅘𝅥𝅮 발로란트</b>
+     <small>T1, 에피나, 버즈</small>
+
+     <b>𝅘𝅥𝅮 롤 (only 칼바람)</b>
+     <small>페이커</small>
+
+     <b>𝅘𝅥𝅮 스팀 게임</b>
+   </div>
+ </section>
+
+ <section class="genre-section anime-section">
+   <h3>ANIMATION</h3>
+
+   <div class="anime-list">
+     <span>캐릭캐릭체인지</span>
+     <span>달빛천사</span>
+     <span>꿈빛 파티시엘</span>
+     <span>피치피치핏치</span>
+     <span>세일러문</span>
+     <span>리틀프릿</span>
+     <span>프리파라</span>
+     <span>꿈라프</span>
+     <span>아이프리</span>
+     <span>이누야샤</span>
+     <span>블루록</span>
+     <span>윈브레</span>
+     <span>이세계 방랑밥</span>
+     <span>장송의 프리렌</span>
+     <span>쿠로코의 농구</span>
+   </div>
+ </section>
+
+ </div>`;
  }else{
  document.getElementById("content").innerHTML=`<div class="content-head"><div class="folder">▰</div><div><h1>${p.title}</h1><div class="eyebrow">${p.sub}</div></div></div><div class="description">${p.desc.replaceAll("\\n","<br>")}</div><div class="hero"><div><strong>${p.hero}</strong><span>이 영역은 나중에 이미지로 교체할 수 있어요.</span></div></div><div class="cards">${p.cards.map(c=>`<div class="card"><b>${c[0]}</b><small>${c[1]}</small></div>`).join("")}</div>`;
  }
